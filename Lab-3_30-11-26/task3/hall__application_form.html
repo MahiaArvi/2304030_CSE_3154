@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUET Hall Application Form</title>
+</head>
+
+<body>
+
+    <!-- Main Heading -->
+    <h1>RUET Hall Application Form</h1>
+
+    <p>
+        Welcome to the RUET Hall Application System.
+        Please fill up the form with correct information.
+    </p>
+
+
+    <!--
+     In a real hall application, POST should be used because
+        GET displays submitted data in the URL.
+        POST is more suitable for private information and file uploads.
+
+        A real file upload form should use:
+        method="post"
+    
+    -->
+
+    <form action="application-confirm.html" method="get">
+
+
+        
+        <fieldset>
+
+            <legend><strong>A. Applicant Details</strong></legend>
+
+            <p>
+                <label for="fullname">Full Name:</label>
+                <br>
+                <input type="text"
+                       id="fullname"
+                       name="fullname"
+                       placeholder="Enter your full name"
+                       minlength="3"
+                       required>
+            </p>
+
+
+            <p>
+                <label for="roll">Roll Number:</label>
+                <br>
+                <input type="text"
+                       id="roll"
+                       name="roll"
+                       placeholder="Enter your 7-digit roll"
+                       pattern="[0-9]{7}"
+                       title="Roll number must contain exactly 7 digits"
+                       required>
+            </p>
+
+
+            <p>
+                <label for="department">Department:</label>
+                <br>
+
+                <select id="department" name="department" required>
+
+                    <option value="">Select Department</option>
+                    <option value="ETE">ETE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="CSE">CSE</option>
+                    <option value="CE">CE</option>
+                    <option value="ME">ME</option>
+                    <option value="IPE">IPE</option>
+                    <option value="MTE">MTE</option>
+                    <option value="GCE">GCE</option>
+                    <option value="URP">URP</option>
+                    <option value="ARCH">Architecture</option>
+
+                </select>
+            </p>
+
+
+            <p>
+                <label for="dob">Date of Birth:</label>
+                <br>
+                <input type="date"
+                       id="dob"
+                       name="dob"
+                       min="1990-01-01"
+                       max="2008-12-31"
+                       required>
+            </p>
+
+
+            <p>
+                <label for="mobile">Mobile Number:</label>
+                <br>
+                <input type="tel"
+                       id="mobile"
+                       name="mobile"
+                       placeholder="01XXXXXXXXX"
+                       pattern="01[3-9][0-9]{8}"
+                       title="Enter a valid 11-digit Bangladeshi mobile number"
+                       required>
+            </p>
+
+
+            <p>
+                <label for="photo">Upload Your Photo:</label>
+                <br>
+                <input type="file"
+                       id="photo"
+                       name="photo"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+            </p>
+
+        </fieldset>
+
+
+        <br>
+
+
+        
+        <fieldset>
+
+            <legend><strong>B. Permanent Address</strong></legend>
+            <p>
+                <label for="division">Division:</label>
+                <br>
+
+                <select id="division" name="division" required>
+
+                    <option value="">Select Division</option>
+                    <option value="Dhaka">Dhaka</option>
+                    <option value="Chattogram">Chattogram</option>
+                    <option value="Rajshahi">Rajshahi</option>
+                    <option value="Khulna">Khulna</option>
+                    <option value="Barishal">Barishal</option>
+                    <option value="Sylhet">Sylhet</option>
+                    <option value="Rangpur">Rangpur</option>
+                    <option value="Mymensingh">Mymensingh</option>
+
+                </select>
+            </p>
+
+
+            <p>
+                <label for="address">Permanent Address:</label>
+                <br>
+
+                <textarea id="address"
+                          name="address"
+                          rows="4"
+                          cols="40"
+                          maxlength="250"
+                          placeholder="Enter your permanent address"
+                          required></textarea>
+            </p>
+
+
+            <p>
+                <label for="distance">Distance from RUET (in km):</label>
+                <br>
+
+                <input type="number"
+                       id="distance"
+                       name="distance"
+                       min="0"
+                       max="1000"
+                       step="0.1"
+                       placeholder="Enter distance in km"
+                       required>
+            </p>
+
+        </fieldset>
+
+
+        <br>
+
+
+       
+        <fieldset>
+
+            <legend><strong>C. Academic Results</strong></legend>
+
+
+            <table border="1" cellpadding="8">
+
+                <caption>
+                    <strong>Academic Information</strong>
+                </caption>
+
+
+                <thead>
+
+                    <tr>
+                        <th>Examination</th>
+                        <th>Board / Institution</th>
+                        <th>Passing Year</th>
+                        <th>GPA / CGPA</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <!-- SSC Information -->
+
+                    <tr>
+
+                        <th>SSC</th>
+
+                        <td>
+                            <input type="text"
+                                   name="ssc_board"
+                                   aria-label="SSC Board"
+                                   placeholder="Board"
+                                   required>
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="ssc_year"
+                                   aria-label="SSC Passing Year"
+                                   min="2000"
+                                   max="2026"
+                                   required>
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="ssc_gpa"
+                                   aria-label="SSC GPA"
+                                   min="0"
+                                   max="5"
+                                   step="0.01"
+                                   required>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- HSC Information -->
+
+                    <tr>
+
+                        <th>HSC</th>
+
+                        <td>
+                            <input type="text"
+                                   name="hsc_board"
+                                   aria-label="HSC Board"
+                                   placeholder="Board"
+                                   required>
+                        </td>
+                        <td>
+                            <input type="number"
+                                   name="hsc_year"
+                                   aria-label="HSC Passing Year"
+                                   min="2000"
+                                   max="2026"
+                                   required>
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="hsc_gpa"
+                                   aria-label="HSC GPA"
+                                   min="0"
+                                   max="5"
+                                   step="0.01"
+                                   required>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- B.Sc. Information -->
+
+                    <tr>
+
+                        <th>B.Sc. (So Far)</th>
+
+                        <td>
+                            <input type="text"
+                                   name="bsc_institution"
+                                   aria-label="BSc Institution"
+                                   placeholder="Institution"
+                                   required>
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="bsc_year"
+                                   aria-label="BSc Passing Year"
+                                   min="2000"
+                                   max="2026"
+                                   required>
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="bsc_cgpa"
+                                   aria-label="BSc CGPA"
+                                   min="0"
+                                   max="4"
+                                   step="0.01"
+                                   required>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </fieldset>
+
+
+        <br>
+
+
+       
+        <fieldset>
+
+            <legend><strong>D. Hall Preference</strong></legend>
+
+
+            <!-- Preferred Hall -->
+
+            <p><strong>Preferred Hall:</strong></p>
+
+            <input type="radio"
+                   id="hall1"
+                   name="hall"
+                   value="Shahid Shahidul Islam Hall"
+                   required>
+            <label for="hall1">Shahid Shahidul Islam Hall</label>
+            <br>
+
+
+            <input type="radio"
+                   id="hall2"
+                   name="hall"
+                   value="Shahid President Ziaur Rahman  Hall">
+            <label for="hall2">Shahid President Ziaur Rahman  Hall</label>
+            <br>
+
+
+            <input type="radio"
+                   id="hall3"
+                   name="hall"
+                   value=" Sher-e-Bangla A K Fazlul Huq Hall">
+            <label for="hall3"> Sher-e-Bangla A K Fazlul Huq Hall</label>
+            <br>
+
+
+            <input type="radio"
+                   id="hall4"
+                   name="hall"
+                   value="Shahid Lt. Selim Hall">
+            <label for="hall4">Shahid Lt. Selim Hall</label>
+            <br>
+
+             <input type="radio"
+                   id="hall5"
+                   name="hall"
+                   value="Abdul Hamid Hall">
+            <label for="hall5">Abdul Hamid Hall</label>
+            <br>
+
+            <input type="radio"
+                   id="hall6"
+                   name="hall"
+                   value="Tin Shed Hall">
+            <label for="hall6">Tin Shed Hall</label>
+            <br>
+
+
+            
+           <!-- Facilities Needed -->
+            <p><strong>Facilities Needed:</strong></p>
+            <input type="checkbox" id="wifi" name="facilities" value="WiFi">
+            <label for="wifi">WiFi</label>
+            <br>
+            
+            <input type="checkbox" id="reading" name="facilities" value="Reading Room">
+            <label for="reading">Reading Room</label>
+            <br>
+            
+            <input type="checkbox" id="medical" name="facilities" value="Medical Facility">
+            <label for="medical">Medical Facility</label>
+            <br>
+            
+            <input type="checkbox" id="common" name="facilities" value="Common Room">
+            <label for="common">Common Room</label>
+            <br>
+            
+            <input type="checkbox" id="games" name="facilities" value="Indoor Games Room">
+            <label for="games">Indoor Games Room</label>
+            <br>
+
+            <!-- Preferred Move-in Date -->
+
+            <p>
+                <label for="movein">Preferred Move-in Date:</label>
+                <br>
+
+                <input type="date"
+                       id="movein"
+                       name="movein"
+                       required>
+            </p>
+
+
+            
+
+            <p>
+                <label for="reason">Reason for Applying:</label>
+                <br>
+
+                <textarea id="reason"
+                          name="reason"
+                          rows="5"
+                          cols="40"
+                          minlength="20"
+                          placeholder="Write your reason in at least 20 characters"
+                          required></textarea>
+            </p>
+
+        </fieldset>
+
+
+        <br>
+
+
+       
+
+        <input type="hidden"
+               name="form_version"
+               value="1.0">
+
+
+        
+
+        <p>
+
+            <input type="checkbox"
+                   id="declaration"
+                   name="declaration"
+                   value="accepted"
+                   required>
+
+            <label for="declaration">
+                I declare that all the information provided above is correct.
+            </label>
+
+        </p>
+
+
+        <!-- Submit and Clear Buttons -->
+
+        <button type="submit">Submit Application</button>
+
+        <button type="reset">Clear Form</button>
+
+
+    </form>
+
+</body>
+
+</html>
